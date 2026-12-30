@@ -3,6 +3,11 @@ import { profile, sections } from '../data/resume'
 import { CloseIcon, DownloadIcon, MenuIcon } from './icons'
 
 export function Navbar() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    try { localStorage.setItem('theme',dark ? 'dark' : 'light') } catch { /* optional storage */ }
+  },[dark])
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   useEffect(() => {
@@ -32,14 +37,16 @@ export function Navbar() {
     }
   }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
   onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}>
-    <a className="brand" href="#home" aria-label="Suhas, home"><b>KSS</b><strong>Kotha Sri Suhas</strong></a>
+    <a className="brand" href="#home" aria-label="Suhas, home"><b>KSS<span>.</span></b></a>
     <button id="toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="navigation"
       aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <CloseIcon/> : <MenuIcon/>}</button>
     <nav id="navigation" className={open ? 'open' : ''} aria-label="Sections">
-      {sections.map((name,i) => <a key={name} href={'#'+name.toLowerCase()}
-        aria-current={active === name ? 'location' : undefined}><b>{i+1}00</b>{name}</a>)}
+      {sections.map((name) => <a key={name} href={'#'+name.toLowerCase()}
+        aria-current={active === name ? 'location' : undefined}>{name}</a>)}
     </nav>
-    <span className="rev">Rev 2026.12</span>
+    <button className="theme" role="switch" aria-checked={dark} aria-label="Night mode" title={dark ? 'Switch to day mode' : 'Switch to night mode'} onClick={() => setDark(!dark)}>
+      <span className="rocker"><i/>{dark ? 'Ngt' : 'Day'}</span>
+    </button>
     <a className="resume" href={profile.resumeFile} target="_blank" rel="noreferrer">Resume <DownloadIcon/></a>
   </header>
 }

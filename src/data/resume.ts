@@ -2,7 +2,6 @@ export const profile = {
   name: 'Kotha Sri Suhas',
   role: 'Software Engineer',
   leetcode: 'https://leetcode.com/u/GV2023000519/',
-  solved: '512',
   location: 'Visakhapatnam, India',
   email: 'suhaskotha2005@gmail.com',
   github: 'https://github.com/ksrisuhas',

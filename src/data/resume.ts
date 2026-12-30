@@ -1,6 +1,8 @@
 export const profile = {
   name: 'Kotha Sri Suhas',
   role: 'Software Engineer',
+  leetcode: 'https://leetcode.com/u/GV2023000519/',
+  solved: '512',
   location: 'Visakhapatnam, India',
   email: 'suhaskotha2005@gmail.com',
   github: 'https://github.com/ksrisuhas',
@@ -8,11 +10,11 @@ export const profile = {
   resumeFile: '/Kotha_Sri_Suhas_Resume.pdf',
 }
 
-export const sections = ['Home', 'Projects', 'Experience', 'Skills', 'Contact']
+export const sections = ['Profile', 'Experience', 'Projects', 'Skills', 'Log', 'Contact']
 
 export const projects = [
   {
-    id: 'matchmind',
+    id: 'matchmind', tag: 'MM-AI', category: 'AI', subtitle: 'Multi-agent cricket analysis',
     name: 'MatchMind AI',
     repo: 'MatchMind-AI',
     source: 'main/orchestrator/agent_manager.py',
@@ -29,7 +31,7 @@ export const projects = [
     ],
   },
   {
-    id: 'cxr',
+    id: 'cxr', tag: 'CXR-XR', category: 'AI', subtitle: 'Offline retrieval for Unity developers',
     name: 'CXR Knowledge Assistant',
     repo: 'CXR_AI',
     source: 'master/Backend/main.py',
@@ -46,7 +48,7 @@ export const projects = [
     ],
   },
   {
-    id: 'crisis',
+    id: 'crisis', tag: 'CS-OPS', category: 'Full stack', subtitle: 'Real-time incident response',
     name: 'CrisisSync',
     repo: 'Crisis-Sync',
     source: 'main/backend/src/routes/incidentRoutes.js',
@@ -62,20 +64,37 @@ export const projects = [
       ['Admin', 'Review the audit history, manage the incident and access the restricted deletion route.'],
     ],
   },
+  {
+    id: 'payment', tag: 'PAY-API', category: 'Backend', subtitle: 'Banking simulation in Java',
+    name: 'Payment API', repo: 'payment-api', tech: ['Java', 'Spring Boot', 'MySQL', 'Hibernate'],
+    summary: 'A REST API for creating accounts, validating fund transfers and reviewing transaction history in a simulated banking system.',
+  },
+  {
+    id: 'air', tag: 'AQI-IN', category: 'Data', subtitle: 'Air quality across Indian cities',
+    name: 'Air Pollution Dashboard', repo: 'air-pollution-powerbi-dashboard', tech: ['Power BI', 'Power Query', 'DAX'],
+    summary: 'I mapped air quality across Indian cities and compared daily AQI trends with pollutant levels, including PM2.5, PM10 and nitrogen dioxide.',
+  },
 ]
 
 export type Project = (typeof projects)[number]
 
 export const experience = [
-  { org: 'CXR', role: 'AI Software Engineering Intern', dates: 'May – Jun 2026',
-    text: 'I built a Unity Editor tool for saving troubleshooting notes and connected it to FastAPI and Supabase. I tested the path from submitting a fix to retrieving it with a natural-language query.' },
-  { org: 'CHITTI Startup', role: 'Subject Matter Expert · Part-time', dates: 'Aug 2025 – Jun 2026',
-    text: 'I wrote 12+ learning modules and 20+ technical tutorials for students at GITAM, along with revision guides for each topic.' },
+  { org: 'CXR', role: 'AI Software Engineering Intern', dates: 'May – Jun 2026', type: 'Internship',
+    text: 'I built a Unity Editor extension so XR developers could look up past fixes in their own words. FastAPI connects the editor to a local language model and a PostgreSQL database with pgvector for semantic search.',
+    focus: 'C# · Unity · Python · FastAPI · PostgreSQL · pgvector' },
+  { org: 'ACM · GITAM University', role: 'AI/ML Domain Lead', dates: 'Aug 2026 – Present', type: 'Leadership',
+    text: 'I lead AI and machine learning activities for GITAM’s ACM chapter. I coordinate students across year groups, guide technical discussions and assign responsibilities for events.',
+    focus: 'AI/ML · Peer learning · Event coordination' },
+  { org: 'CHITTI Startup', role: 'Subject Matter Expert', dates: 'Aug 2025 – Jun 2026', type: 'Part-time',
+    text: 'I wrote 12+ learning modules and 20+ technical tutorials on emerging technologies for students at GITAM. I also created revision guides to help students review concepts independently.',
+    focus: 'Technical writing · Curriculum development' },
 ]
 
 export const skills = [
-  ['Languages', 'Java, Python, JavaScript, C#, SQL, C'],
-  ['Backend', 'Spring Boot, FastAPI, Node.js, Express, REST, Socket.io'],
-  ['Data & AI', 'PostgreSQL, MySQL, MongoDB, Supabase, pgvector, CrewAI, Ollama'],
-  ['Interfaces & tooling', 'React, Unity, Streamlit, Git, Pytest, Postman'],
+  ['Languages', 'Java, Python, C, JavaScript, SQL, C#'],
+  ['Computer science', 'Data structures and algorithms, OOP, database systems, operating systems, networks'],
+  ['Backend', 'Spring Boot, FastAPI, Node.js, Express, REST APIs, Socket.io'],
+  ['Databases', 'PostgreSQL, MySQL, MongoDB, pgvector'],
+  ['Applied AI', 'Retrieval-augmented generation, semantic search, multi-agent systems, CrewAI, Ollama'],
+  ['Interfaces & tools', 'React, Unity, Streamlit, Git, Pytest, Postman'],
 ]

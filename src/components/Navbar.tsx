@@ -4,39 +4,42 @@ import { CloseIcon, DownloadIcon, MenuIcon } from './icons'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('Home')
-  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
   useEffect(() => {
-    const track = () => {
-      setScrolled(window.scrollY > 28)
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3
+    function update() {
+      const distance = document.documentElement.scrollHeight - window.innerHeight
+      const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(distance, 1)))
+      document.documentElement.style.setProperty('--progress', String(progress))
       const current = sections.findLast(name =>
-        (document.getElementById(name.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <= 130)
-      setActive(atEnd ? 'Contact' : current ?? 'Home')
+        (document.getElementById(name.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <= 145)
+      setActive(progress >= .999 ? 'Contact' : current ?? '')
     }
-    track()
-    window.addEventListener('scroll', track, {passive: true})
-    window.addEventListener('resize', track)
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    update()
+    window.addEventListener('scroll', update, {passive:true})
+    window.addEventListener('resize', update)
     return () => {
-      window.removeEventListener('scroll', track)
-      window.removeEventListener('resize', track)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      observer.disconnect()
     }
   }, [])
-  return <header className={scrolled || open ? 'solid' : ''} onKeyDown={e => {
+  return <header onKeyDown={e => {
     if (e.key === 'Escape' && open) {
       setOpen(false)
       document.getElementById('toggle')?.focus()
     }
-  }} onBlur={e => {if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)}}>
-    <div className="wrap bar" onClick={e => {if ((e.target as Element).closest('a')) setOpen(false)}}>
-      <a className="brand" href="#home" aria-label="Suhas, home"><img alt="" width="34" height="36" src="/favicon.svg"/>Suhas<span>.</span></a>
-      <button id="toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="navigation" aria-expanded={open}
-        onClick={() => setOpen(!open)}>{open ? <CloseIcon/> : <MenuIcon/>}</button>
-      <nav id="navigation" className={open ? 'open' : ''} aria-label="Main">
-        {sections.map(name => <a key={name} href={'#'+name.toLowerCase()}
-          aria-current={active === name ? 'location' : undefined}>{name}</a>)}
-      </nav>
-      <a className="button resume" href={profile.resumeFile} target="_blank" rel="noreferrer"><DownloadIcon/>Resume</a>
-    </div>
+  }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+  onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}>
+    <a className="brand" href="#home" aria-label="Suhas, home"><b>KSS</b><strong>Kotha Sri Suhas</strong></a>
+    <button id="toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="navigation"
+      aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <CloseIcon/> : <MenuIcon/>}</button>
+    <nav id="navigation" className={open ? 'open' : ''} aria-label="Sections">
+      {sections.map((name,i) => <a key={name} href={'#'+name.toLowerCase()}
+        aria-current={active === name ? 'location' : undefined}><b>{i+1}00</b>{name}</a>)}
+    </nav>
+    <span className="rev">Rev 2026.12</span>
+    <a className="resume" href={profile.resumeFile} target="_blank" rel="noreferrer">Resume <DownloadIcon/></a>
   </header>
 }
